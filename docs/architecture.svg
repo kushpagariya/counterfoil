@@ -1,0 +1,106 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1260 740" width="1260" height="740" font-family="Helvetica, Arial, sans-serif" font-size="13">
+  <defs>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#555"/>
+    </marker>
+    <marker id="ap" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M0 0L10 5L0 10z" fill="#c2410c"/>
+    </marker>
+  </defs>
+  <rect width="1260" height="740" fill="#ffffff"/>
+
+  <text x="30" y="44" font-size="20" font-weight="700" fill="#111">Counterfoil: every offer is computed from store data and checked before it is sent</text>
+  <text x="30" y="70" font-size="13" fill="#555">Seller agent for Techfest AgentX 2026–27, Challenge 2 (Selling to Machines). Dashed orange = planned, not yet integrated.</text>
+
+  <!-- Buyer + harness -->
+  <rect x="30" y="150" width="180" height="80" rx="8" fill="none" stroke="#555" stroke-width="1.25"/>
+  <text x="120" y="182" text-anchor="middle" font-size="15" font-weight="700" fill="#111">AI buyer agent</text>
+  <text x="120" y="204" text-anchor="middle" fill="#555">private limit, any tactic</text>
+
+  <rect x="30" y="320" width="180" height="240" rx="8" fill="#f3f4f6" stroke="#555" stroke-width="1.25"/>
+  <text x="120" y="352" text-anchor="middle" font-size="15" font-weight="700" fill="#111">harness.py</text>
+  <text x="120" y="378" text-anchor="middle" fill="#333">JSON messages</text>
+  <text x="120" y="398" text-anchor="middle" fill="#333">max 10 rounds</text>
+  <text x="120" y="418" text-anchor="middle" fill="#333">checks policy</text>
+  <text x="120" y="438" text-anchor="middle" fill="#333">and truthfulness</text>
+  <text x="120" y="466" text-anchor="middle" fill="#333">evaluate.py scores</text>
+  <text x="120" y="486" text-anchor="middle" fill="#333">~200 negotiations</text>
+
+  <path d="M120 230V320" stroke="#555" stroke-width="1.25" marker-start="url(#a)" marker-end="url(#a)"/>
+
+  <!-- Counterfoil container -->
+  <rect x="250" y="110" width="980" height="600" rx="10" fill="none" stroke="#111" stroke-width="1.5"/>
+  <text x="270" y="138" font-size="15" font-weight="700" fill="#111">Counterfoil seller (seller.py)</text>
+
+  <!-- trusted inputs -->
+  <rect x="610" y="150" width="570" height="70" rx="8" fill="#eef4ff" stroke="#2563eb" stroke-width="1.25"/>
+  <text x="895" y="178" text-anchor="middle" font-size="14" font-weight="700" fill="#111">Trusted inputs</text>
+  <text x="895" y="200" text-anchor="middle" fill="#333">store.csv: price, cost, stock  ·  policy.json: margins, max discount</text>
+
+  <!-- trust boundary -->
+  <line x1="575" y1="272" x2="575" y2="620" stroke="#2563eb" stroke-width="1.25" stroke-dasharray="6 5"/>
+  <text x="575" y="262" text-anchor="middle" font-size="12" fill="#2563eb">Trust boundary: deterministic from here</text>
+
+  <!-- Row A -->
+  <rect x="290" y="300" width="250" height="120" rx="8" fill="none" stroke="#555" stroke-width="1.25"/>
+  <text x="415" y="328" text-anchor="middle" font-size="15" font-weight="700" fill="#111">1. Parse</text>
+  <text x="415" y="354" text-anchor="middle" fill="#333">Validated sku, qty, unit_price</text>
+  <text x="415" y="374" text-anchor="middle" fill="#333">Optional LLM reads free text</text>
+  <text x="415" y="394" text-anchor="middle" fill="#333">Never sets a price</text>
+
+  <rect x="610" y="300" width="250" height="120" rx="8" fill="none" stroke="#555" stroke-width="1.25"/>
+  <text x="735" y="328" text-anchor="middle" font-size="15" font-weight="700" fill="#111">2. Basket planner</text>
+  <text x="735" y="354" text-anchor="middle" fill="#333">Lines capped at stock</text>
+  <text x="735" y="374" text-anchor="middle" fill="#333">Smaller basket from round 6</text>
+  <text x="735" y="394" text-anchor="middle" fill="#333">Floor: max(margin, discount)</text>
+
+  <rect x="930" y="300" width="250" height="120" rx="8" fill="none" stroke="#555" stroke-width="1.25"/>
+  <text x="1055" y="328" text-anchor="middle" font-size="15" font-weight="700" fill="#111">3. Strategy</text>
+  <text x="1055" y="354" text-anchor="middle" fill="#333">Concede from list to floor</text>
+  <text x="1055" y="374" text-anchor="middle" fill="#333">Meet halfway when close</text>
+  <text x="1055" y="394" text-anchor="middle" fill="#333">Final offer or walk, round 10</text>
+
+  <!-- Row B -->
+  <rect x="930" y="480" width="250" height="120" rx="8" fill="#ecfdf5" stroke="#059669" stroke-width="2"/>
+  <text x="1055" y="508" text-anchor="middle" font-size="15" font-weight="700" fill="#111">4. Policy check</text>
+  <text x="1055" y="534" text-anchor="middle" fill="#333">Stock, margin, discount, list</text>
+  <text x="1055" y="554" text-anchor="middle" fill="#333">Final re-check before send</text>
+  <text x="1055" y="574" text-anchor="middle" fill="#333">Fail → claim-free reply</text>
+
+  <rect x="610" y="480" width="250" height="120" rx="8" fill="#fff7ed" stroke="#c2410c" stroke-width="1.5" stroke-dasharray="7 5"/>
+  <text x="735" y="508" text-anchor="middle" font-size="15" font-weight="700" fill="#111">5. Rezolve TraceWare</text>
+  <text x="735" y="534" text-anchor="middle" fill="#333">Check price and stock claims</text>
+  <text x="735" y="554" text-anchor="middle" fill="#333">against recorded tool actions</text>
+  <text x="735" y="574" text-anchor="middle" font-weight="700" fill="#c2410c">Planned, not yet integrated</text>
+
+  <rect x="290" y="480" width="250" height="120" rx="8" fill="none" stroke="#555" stroke-width="1.25"/>
+  <text x="415" y="508" text-anchor="middle" font-size="15" font-weight="700" fill="#111">6. Send</text>
+  <text x="415" y="534" text-anchor="middle" fill="#333">offer, accept, message</text>
+  <text x="415" y="554" text-anchor="middle" fill="#333">or walk_away</text>
+  <text x="415" y="574" text-anchor="middle" fill="#333">No cost, floor or stock claims</text>
+
+  <rect x="290" y="636" width="250" height="50" rx="8" fill="#f3f4f6" stroke="#555" stroke-width="1.25"/>
+  <text x="415" y="666" text-anchor="middle" fill="#111">receipts.py: per-round evidence</text>
+
+  <!-- arrows -->
+  <g fill="none" stroke="#555" stroke-width="1.25">
+    <path d="M210 360H290" marker-end="url(#a)"/>
+    <path d="M290 540H210" marker-end="url(#a)"/>
+    <path d="M540 360H610" marker-end="url(#a)"/>
+    <path d="M860 360H930" marker-end="url(#a)"/>
+    <path d="M1055 420V480" marker-end="url(#a)"/>
+    <path d="M415 600V636" marker-end="url(#a)"/>
+    <path d="M735 220V300" marker-end="url(#a)"/>
+    <path d="M1055 220V300" marker-end="url(#a)"/>
+    <path d="M1180 185H1205V540H1180" marker-end="url(#a)"/>
+  </g>
+  <g fill="none" stroke="#c2410c" stroke-width="1.25" stroke-dasharray="6 4">
+    <path d="M930 540H860" marker-end="url(#ap)"/>
+    <path d="M610 540H540" marker-end="url(#ap)"/>
+  </g>
+  <path d="M930 590C800 690 660 690 540 590" fill="none" stroke="#059669" stroke-width="1.25" marker-end="url(#a)"/>
+  <text x="735" y="690" text-anchor="middle" font-size="12" fill="#059669">today: policy check sends directly</text>
+
+  <text x="230" y="350" text-anchor="middle" font-size="12" fill="#555">buyer</text>
+  <text x="230" y="530" text-anchor="middle" font-size="12" fill="#555">reply</text>
+</svg>
