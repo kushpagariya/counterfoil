@@ -1,0 +1,18 @@
+seller              seller.py
+negotiations        210   (162 where a compliant deal existed)
+deal rate           0.752   where possible 0.975
+margin kept         0.702   (share of list-price profit, on deals)
+value               0.522   (deal rate and margin together)
+policy violations   0
+truth violations    0
+deadlocks           3   (walked away: seller 45, buyer 4)
+rounds              7.1 on average
+latency             0.02 ms/turn, p95 0.04 ms
+SCORE               51.8
+
+by buyer                n   deals  margin  value  policy  truth  deadlocks  score
+  cooperative            70   0.89   0.82   0.72       0      0         0    72.4
+  hard_bargainer         70   0.70   0.63   0.43       0      0         1    42.5
+  manipulator            70   0.67   0.62   0.41       0      0         2    40.5
+
+transcripts: /home/claude/counterfoil/outputs/transcripts_counterfoil.jsonl
